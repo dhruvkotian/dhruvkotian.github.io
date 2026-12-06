@@ -3034,10 +3034,10 @@
         <span class="depth-tag" data-ocean="&minus; 1 800 m" data-space="ALT 1 800 km">&minus; 1 800 m</span>
       </div>
       <p class="section-sub reveal" style="margin-bottom:32px">
-        Open-ended bench work: hardware still being characterised rather than shipped. An
-        int8 transformer runtime on the ESP32-S3 with its own
+        Open-ended bench work, from hardware still being characterised to a driver now
+        submitted upstream. An int8 transformer runtime on the ESP32-S3 with its own
         <a href="esp32s3.html" style="color:var(--sun)">full project page</a>, a hand-built
-        vacuum chamber, a native Linux SDMMC bring-up on the ESP32-S3, and a vibration
+        vacuum chamber, a native Linux SDMMC driver for the ESP32-S3, and a vibration
         monitor that runs its own dashboard.
       </p>
 
@@ -3139,22 +3139,24 @@
             </div>
             <h3>ESP32-S3 Native Linux SDMMC</h3>
             <p>
-              Bringing up Linux on the ESP32-S3 with a <strong>native SDMMC driver</strong>
-              instead of a bit-banged SPI path. Custom kernel driver work, Device Tree,
-              Buildroot integration and hardware validation, from the first probe to a
-              mounted card.
+              Native SDMMC storage on the ESP32-S3 under Linux, replacing a bit-banged
+              SPI path. Fixed six controller and block-layer defects, then validated a
+              <strong>32 GB SDHC card on Linux 7.2.4</strong>: enumeration, FAT32
+              read/write, and a write/read-back checksum test on hardware.
             </p>
             <ul class="card-list">
-              <li>Custom SDMMC driver and Device Tree nodes</li>
-              <li>Buildroot image and boot flow</li>
-              <li>Card enumeration, block I/O and mount</li>
-              <li>Bench validation on the S3 dev board</li>
+              <li>Clock, reset, OCR and 64-bit division fixes</li>
+              <li>MMC block limits and a 512-byte PIO data path</li>
+              <li>32 GB card as /dev/mmcblk0p1, FAT32 read/write</li>
+              <li>16-block write, sync and MD5 readback on hardware</li>
             </ul>
             <ul class="tags">
-              <li>Linux kernel</li><li>SDMMC</li><li>Device Tree</li><li>Buildroot</li>
+              <li>Linux 7.2.4</li><li>SDMMC</li><li>Device Tree</li><li>Buildroot</li><li>Upstream</li>
             </ul>
             <div class="card-links">
               <a href="https://github.com/dhruvkotian/esp32s3-linux-sdmmc" target="_blank" rel="noopener">Repository</a>
+              <a href="https://github.com/paulneja/linux-esp32s3/pull/1" target="_blank" rel="noopener">Kernel PR</a>
+              <a href="https://github.com/paulneja/Linux-on-ESP32-S3/pull/33" target="_blank" rel="noopener">Distro PR</a>
             </div>
           </div>
         </article>
