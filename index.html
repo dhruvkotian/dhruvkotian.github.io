@@ -3035,7 +3035,8 @@
       </div>
       <p class="section-sub reveal" style="margin-bottom:32px">
         Open-ended bench work, from hardware still being characterised to a driver now
-        submitted upstream. An int8 transformer runtime on the ESP32-S3 with its own
+        submitted upstream. A packaged int8 transformer runtime for the ESP32-S3, the
+        research engine behind it with its own
         <a href="esp32s3.html" style="color:var(--sun)">full project page</a>, a hand-built
         vacuum chamber, a native Linux SDMMC driver for the ESP32-S3, and a vibration
         monitor that runs its own dashboard.
@@ -3046,7 +3047,7 @@
           <div class="rail-nav">
             <button class="rail-btn" type="button" data-rail-prev aria-label="Previous research project" aria-controls="researchRail"></button>
             <button class="rail-btn" type="button" data-rail-next aria-label="Next research project" aria-controls="researchRail"></button>
-            <span class="rail-count" aria-hidden="true"><span data-rail-now>01</span> / <span data-rail-total>04</span></span>
+            <span class="rail-count" aria-hidden="true"><span data-rail-now>01</span> / <span data-rail-total>05</span></span>
           </div>
           <span class="rail-hint">SLIDE DECK</span>
         </div>
@@ -3056,6 +3057,41 @@
       <div class="rail-wrap">
         <div class="cards" id="researchRail" data-rail tabindex="0" role="group"
              aria-roledescription="carousel" aria-label="Research and experiments deck">
+        <!-- ESP32-S3 LLM Runtime -->
+        <article class="card reveal">
+          <div class="card-media">
+            <img src="img/esp32s3-llm-runtime.webp" width="760" height="475" loading="lazy" decoding="async"
+                 alt="Pixel-art illustration of a small wheeled robot with a glowing sensor, rendered in magenta and orange on a dark grid." />
+            <figcaption>ON-DEVICE RUNTIME</figcaption>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="card-idx">[01]</span>
+              <span class="card-badge sun">INT8 / RUNTIME</span>
+            </div>
+            <h3>ESP32-S3 LLM Runtime</h3>
+            <p>
+              A model-driven int8 transformer runtime for the ESP32-S3, packaged as an
+              Arduino library and an ESP-IDF component. It loads <strong>.m8 models and MoE
+              sidecars</strong> from SD or a flash partition and generates greedy tokens, with
+              one resident model and a single-worker serving queue for cancellation and
+              timeouts.
+            </p>
+            <ul class="card-list">
+              <li>INT8 K/V cache for head sizes 8, 16 and 32</li>
+              <li>178 tok/s sustained decode, 227 on native ESP-IDF</li>
+              <li>MoE sidecar with per-layer routing and an expert cache</li>
+              <li>Reproducible releases on Arduino and ESP Component registries</li>
+            </ul>
+            <ul class="tags">
+              <li>ESP32-S3</li><li>int8</li><li>ESP-IDF</li><li>MoE</li><li>Serving</li>
+            </ul>
+            <div class="card-links">
+              <a href="https://github.com/dhruvkotian/esp32s3-llm-runtime" target="_blank" rel="noopener">Repository</a>
+              <a href="https://github.com/dhruvkotian/esp32s3-llm-runtime/releases/tag/v0.6.3" target="_blank" rel="noopener">Release v0.6.3</a>
+            </div>
+          </div>
+        </article>
         <!-- ESP32-S3 INT8 Transformer -->
         <article class="card reveal">
           <div class="card-media">
@@ -3065,7 +3101,7 @@
           </div>
           <div class="card-body">
             <div class="card-top">
-              <span class="card-idx">[01]</span>
+              <span class="card-idx">[02]</span>
               <span class="card-badge sun">INT8 / SIMD</span>
             </div>
             <h3>ESP32-S3 INT8 Transformer</h3>
@@ -3101,7 +3137,7 @@
           </div>
           <div class="card-body">
             <div class="card-top">
-              <span class="card-idx">[02]</span>
+              <span class="card-idx">[03]</span>
               <span class="card-badge coral">HV / VACUUM</span>
             </div>
             <h3>Vacuum Plasma Chamber</h3>
@@ -3134,7 +3170,7 @@
           </div>
           <div class="card-body">
             <div class="card-top">
-              <span class="card-idx">[03]</span>
+              <span class="card-idx">[04]</span>
               <span class="card-badge sun">KERNEL</span>
             </div>
             <h3>ESP32-S3 Native Linux SDMMC</h3>
@@ -3169,7 +3205,7 @@
           </div>
           <div class="card-body">
             <div class="card-top">
-              <span class="card-idx">[04]</span>
+              <span class="card-idx">[05]</span>
               <span class="card-badge coral">MONITORING</span>
             </div>
             <h3>DC Fan Vibration Monitor</h3>
