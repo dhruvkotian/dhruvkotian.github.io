@@ -32,8 +32,8 @@ Total payload is roughly 135 KB of HTML plus ~450 KB of photos.
 |---|---|
 | Surface | Name, tagline, status chips, links |
 | 01 Dive log (About) | Biography, spec sheet, wide bench band |
-| 02 The wrecks (Projects) | Eight project cards in a horizontal snap deck (ParoClaw, EM2M, HyperWatch, AI Tunnel Fan, AI EV BMS, Pi Camera, Semi-Humanoid, Mobile Manipulator) |
-| 03 Research & Experiments | Six research cards in a horizontal snap deck (ESP32-S3 LLM Runtime, ESP32-S3 INT8 Transformer, Vacuum Plasma Chamber, ESP32-S3 Native Linux SDMMC, DC Fan Vibration Monitor, ESP32-S3 Security) |
+| 02 Research & Experiments | Six research cards in a horizontal snap deck (ESP32-S3 LLM Runtime, ESP32-S3 Security, Vacuum Plasma Chamber, ESP32-S3 INT8 Transformer, ESP32-S3 Native Linux SDMMC, DC Fan Vibration Monitor) |
+| 03 The wrecks (Projects) | Eight project cards in a horizontal snap deck (ParoClaw, EM2M, HyperWatch, AI Tunnel Fan, AI EV BMS, Pi Camera, Semi-Humanoid, Mobile Manipulator) |
 | 04 Cargo hold (Technical skills) | Languages, embedded, edge AI, connectivity, bench skills |
 | Seafloor | Contact links (LinkedIn, GitHub, ORCID) and colophon |
 

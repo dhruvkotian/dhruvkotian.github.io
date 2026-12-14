@@ -2342,8 +2342,8 @@
     <a class="brand" href="#top">DK<span>://</span><span id="brandMode" data-ocean="DIVE" data-space="ORBIT" data-gothic="CRYPT">DIVE</span></a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#about">About</a>
-      <a href="#projects">Projects</a>
       <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
       <a href="esp32s3.html">ESP32-S3</a>
       <a href="#stack">Technical skills</a>
       <div class="theme-switch" id="themeSwitch" role="radiogroup" aria-label="Colour theme">
@@ -2777,14 +2777,256 @@
     </div>
   </section>
 
+  <!-- ================= RESEARCH ================= -->
+  <section class="section" id="research">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-num">02</span>
+        <h2>Research &amp; Experiments</h2>
+        <span class="depth-tag" data-ocean="&minus; 1 200 m" data-space="ALT 1 200 km">&minus; 1 200 m</span>
+      </div>
+      <p class="section-sub reveal" style="margin-bottom:32px">
+        Open-ended bench work, from hardware still being characterised to a driver now
+        submitted upstream. A packaged int8 transformer runtime for the ESP32-S3, an ESP32-S3
+        security framework with its own
+        <a href="esp32s3-security.html" style="color:var(--sun)">project page</a>, the
+        research engine behind the runtime with its own
+        <a href="esp32s3.html" style="color:var(--sun)">full project page</a>, a hand-built
+        vacuum chamber, a native Linux SDMMC driver for the ESP32-S3, and a vibration
+        monitor that runs its own dashboard.
+      </p>
+
+      <div class="rail-bar reveal" data-rail-bar="researchRail" data-rail-noun="Research project">
+        <div class="rail-left">
+          <div class="rail-nav">
+            <button class="rail-btn" type="button" data-rail-prev aria-label="Previous research project" aria-controls="researchRail"></button>
+            <button class="rail-btn" type="button" data-rail-next aria-label="Next research project" aria-controls="researchRail"></button>
+            <span class="rail-count" aria-hidden="true"><span data-rail-now>01</span> / <span data-rail-total>06</span></span>
+          </div>
+          <span class="rail-hint">SLIDE DECK</span>
+        </div>
+        <div class="rail-dots" data-rail-dots aria-label="Choose a research project"></div>
+      </div>
+
+      <div class="rail-wrap">
+        <div class="cards" id="researchRail" data-rail tabindex="0" role="group"
+             aria-roledescription="carousel" aria-label="Research and experiments deck">
+        <!-- ESP32-S3 LLM Runtime -->
+        <article class="card reveal">
+          <div class="card-media">
+            <img src="img/esp32s3-llm-runtime.webp" width="760" height="475" loading="lazy" decoding="async"
+                 alt="Pixel-art illustration of a small wheeled robot with a glowing sensor, rendered in magenta and orange on a dark grid." />
+            <figcaption>ON-DEVICE RUNTIME</figcaption>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="card-idx">[01]</span>
+              <span class="card-badge sun">INT8 / RUNTIME</span>
+            </div>
+            <h3>ESP32-S3 LLM Runtime</h3>
+            <p>
+              A model-driven int8 transformer runtime for the ESP32-S3, packaged as an
+              Arduino library and an ESP-IDF component. It loads <strong>.m8 models and MoE
+              sidecars</strong> from SD or a flash partition and generates greedy tokens, with
+              one resident model and a single-worker serving queue for cancellation and
+              timeouts.
+            </p>
+            <ul class="card-list">
+              <li>INT8 K/V cache for head sizes 8, 16 and 32</li>
+              <li>178 tok/s sustained decode, 227 on native ESP-IDF</li>
+              <li>MoE sidecar with per-layer routing and an expert cache</li>
+              <li>Reproducible releases on Arduino and ESP Component registries</li>
+            </ul>
+            <ul class="tags">
+              <li>ESP32-S3</li><li>int8</li><li>ESP-IDF</li><li>MoE</li><li>Serving</li>
+            </ul>
+            <div class="card-links">
+              <a href="esp32s3-llm-runtime.html">Project page</a>
+              <a href="https://github.com/dhruvkotian/esp32s3-llm-runtime" target="_blank" rel="noopener">Repository</a>
+              <a href="https://github.com/dhruvkotian/esp32s3-llm-runtime/releases/tag/v0.6.3" target="_blank" rel="noopener">Release v0.6.3</a>
+            </div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-media">
+            <img src="img/esp32s3-security-card.webp" width="1200" height="750" loading="lazy" decoding="async"
+                 alt="Two ESP32-S3 development boards powered on a blue work mat, one mounted on a breadboard." />
+            <figcaption>DEVICE SECURITY</figcaption>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="card-idx">[02]</span>
+              <span class="card-badge jelly">M4 / SECURITY</span>
+            </div>
+            <h3>ESP32-S3 Security</h3>
+            <p>
+              An ESP32-S3 security framework for cryptographic identity, provisioning,
+              hardware-backed trust and protected model access. <strong>M4 keeps the key
+              hierarchy, gates and evidence levels separate</strong> and states what each
+              result does and does not prove.
+            </p>
+            <ul class="card-list">
+              <li>Key hierarchy rooted in eFuse and the DS peripheral</li>
+              <li>Provider ABI with a one-tile model-key lifetime</li>
+              <li>Host, build, board and qualification levels kept apart</li>
+              <li>v0.1.0 initial public release under GPL-3.0-only</li>
+            </ul>
+            <ul class="tags">
+              <li>ESP32-S3</li><li>M4</li><li>eFuse</li><li>Provider ABI</li><li>Security</li>
+            </ul>
+            <div class="card-links">
+              <a href="esp32s3-security.html">Project page</a>
+              <a href="https://github.com/dhruvkotian/esp32s3-security" target="_blank" rel="noopener">Repository</a>
+              <a href="https://github.com/dhruvkotian/esp32s3-security/releases/tag/v0.1.0" target="_blank" rel="noopener">Release v0.1.0</a>
+            </div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-media">
+            <img src="img/vacuum-plasma.webp" width="760" height="475" loading="lazy" decoding="async"
+                 alt="Glowing purple plasma discharge inside the hand-built low-pressure vacuum chamber." />
+            <figcaption>DISCHARGE, LOW PRESSURE</figcaption>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="card-idx">[03]</span>
+              <span class="card-badge coral">HV / VACUUM</span>
+            </div>
+            <h3>Vacuum Plasma Chamber</h3>
+            <p>
+              A low-pressure plasma chamber built from scratch to study <strong>vacuum systems,
+              high-voltage electronics and plasma formation</strong>. Designed and assembled the
+              chamber, tested fittings and seals, built custom feedthroughs, and integrated a
+              pump and gauge before experimenting with discharge in air and under vacuum.
+            </p>
+            <ul class="card-list">
+              <li>How plasma behaves under reduced pressure</li>
+              <li>How electrode geometry affects discharge</li>
+              <li>Vacuum sealing and leak testing</li>
+              <li>Practical limits of HV systems and custom hardware</li>
+            </ul>
+            <ul class="tags">
+              <li>Vacuum</li><li>HV</li><li>Plasma</li><li>Feedthroughs</li>
+            </ul>
+            <div class="card-links">
+              <a href="https://lnkd.in/p/d5eVijbx" target="_blank" rel="noopener">Project write-up</a>
+            </div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-media">
+            <img src="img/esp32s3-kv.svg" width="760" height="475" loading="lazy" decoding="async"
+                 alt="Schematic of the ESP32-S3 memory hierarchy: 512 KB SRAM holding int8 weights and a 16-position fp32 hot window, and 8 MB PSRAM holding a 245,760-byte int8 KV cache." />
+            <figcaption>INT8 KV, 512 CTX</figcaption>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="card-idx">[04]</span>
+              <span class="card-badge sun">INT8 / SIMD</span>
+            </div>
+            <h3>ESP32-S3 INT8 Transformer</h3>
+            <p>
+              A 260K-parameter decoder running entirely on an ESP32-S3, with the
+              <strong>KV cache stored as int8 in PSRAM</strong> and attention mapped onto the
+              128-bit PIE integer SIMD unit. At 512 context it reaches
+              <strong>166.6 decode forwards/s</strong> (168.25 sampled tokens/s), 2.898&times; the sampled-rate fp32 baseline.
+            </p>
+            <ul class="card-list">
+              <li>int8 KV cache with an fp32 SRAM hot window</li>
+              <li>128-bit PIE attention kernels and dual-core head split</li>
+              <li>512-token context, batch size one, fully offline</li>
+              <li>Raw logs, negative results and the exact build config</li>
+            </ul>
+            <ul class="tags">
+              <li>ESP32-S3</li><li>int8</li><li>KV cache</li><li>SIMD</li><li>PSRAM</li>
+            </ul>
+            <div class="card-links">
+              <a href="esp32s3.html">Project page</a>
+              <a href="https://github.com/dhruvkotian/esp32s3-inference" target="_blank" rel="noopener">Repository</a>
+              <a href="https://github.com/dhruvkotian/esp32s3-inference/releases/tag/v1.2.0" target="_blank" rel="noopener">Release v1.2.0</a>
+              <a href="https://doi.org/10.5281/zenodo.24555021" target="_blank" rel="noopener">DOI</a>
+            </div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-media">
+            <img src="img/esp32s3-linux.webp" width="760" height="475" loading="lazy" decoding="async"
+                 alt="ESP32-S3 board running Linux with a small TFT console showing a kernel message, lit by blue LEDs." />
+            <figcaption>S3 RUNNING LINUX</figcaption>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="card-idx">[05]</span>
+              <span class="card-badge sun">KERNEL</span>
+            </div>
+            <h3>ESP32-S3 Native Linux SDMMC</h3>
+            <p>
+              Native SDMMC storage on the ESP32-S3 under Linux, replacing a bit-banged
+              SPI path. Fixed six controller and block-layer defects, then validated a
+              <strong>32 GB SDHC card on Linux 7.2.4</strong>: enumeration, FAT32
+              read/write, and a write/read-back checksum test on hardware.
+            </p>
+            <ul class="card-list">
+              <li>Clock, reset, OCR and 64-bit division fixes</li>
+              <li>MMC block limits and a 512-byte PIO data path</li>
+              <li>32 GB card as /dev/mmcblk0p1, FAT32 read/write</li>
+              <li>16-block write, sync and MD5 readback on hardware</li>
+            </ul>
+            <ul class="tags">
+              <li>Linux 7.2.4</li><li>SDMMC</li><li>Device Tree</li><li>Buildroot</li><li>Upstream</li>
+            </ul>
+            <div class="card-links">
+              <a href="https://github.com/dhruvkotian/esp32s3-linux-sdmmc" target="_blank" rel="noopener">Repository</a>
+              <a href="https://github.com/paulneja/linux-esp32s3/pull/1" target="_blank" rel="noopener">Kernel PR</a>
+              <a href="https://github.com/paulneja/Linux-on-ESP32-S3/pull/33" target="_blank" rel="noopener">Distro PR</a>
+            </div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-media">
+            <img src="img/dc-fan.webp" width="760" height="475" loading="lazy" decoding="async"
+                 alt="Local dashboard across three screens: abnormal status with RMS metrics, time-domain and FFT charts, and an RMS trend against baseline limits." />
+            <figcaption>LOCAL DASHBOARD</figcaption>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="card-idx">[06]</span>
+              <span class="card-badge coral">MONITORING</span>
+            </div>
+            <h3>DC Fan Vibration Monitor</h3>
+            <p>
+              An ESP32-S3 and MPU6050 rig that samples a cooling fan at up to <strong>1 kHz</strong>,
+              computes per-axis RMS and an FFT on the board, and serves a local dashboard with
+              the waveform, spectrum and a baseline anomaly check. The healthy reference is
+              captured at boot and kept in RAM.
+            </p>
+            <ul class="card-list">
+              <li>Up to 1 kHz MPU6050 capture over I2C</li>
+              <li>Per-axis RMS and total vector RMS</li>
+              <li>Hann-windowed FFT and dominant peak on-device</li>
+              <li>Boot baseline, local dashboard and JSON API</li>
+            </ul>
+            <ul class="tags">
+              <li>ESP32-S3</li><li>MPU6050</li><li>FFT</li><li>Baseline</li><li>Web dashboard</li>
+            </ul>
+            <div class="card-links">
+              <a href="https://github.com/dhruvkotian/dc-fan-vibration-monitor" target="_blank" rel="noopener">Repository</a>
+            </div>
+          </div>
+        </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= PROJECTS ================= -->
   <section class="section" id="projects">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="section-num">02</span>
+        <span class="section-num">03</span>
         <h2 data-ocean="The wrecks" data-space="The derelicts" data-gothic="The ossuary">The wrecks</h2>
         <span class="section-label">Projects</span>
-        <span class="depth-tag" data-ocean="&minus; 1 200 m" data-space="ALT 1 200 km">&minus; 1 200 m</span>
+        <span class="depth-tag" data-ocean="&minus; 1 800 m" data-space="ALT 1 800 km">&minus; 1 800 m</span>
       </div>
       <p class="section-sub reveal" style="margin-bottom:32px">
         Eight builds recovered from the bench: wearables, industrial telemetry, predictive
@@ -3020,251 +3262,6 @@
           </div>
         </article>
 
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= RESEARCH ================= -->
-  <section class="section" id="research">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="section-num">03</span>
-        <h2>Research &amp; Experiments</h2>
-        <span class="depth-tag" data-ocean="&minus; 1 800 m" data-space="ALT 1 800 km">&minus; 1 800 m</span>
-      </div>
-      <p class="section-sub reveal" style="margin-bottom:32px">
-        Open-ended bench work, from hardware still being characterised to a driver now
-        submitted upstream. A packaged int8 transformer runtime for the ESP32-S3, the
-        research engine behind it with its own
-        <a href="esp32s3.html" style="color:var(--sun)">full project page</a>, a hand-built
-        vacuum chamber, a native Linux SDMMC driver for the ESP32-S3, and a vibration
-        monitor that runs its own dashboard.
-      </p>
-
-      <div class="rail-bar reveal" data-rail-bar="researchRail" data-rail-noun="Research project">
-        <div class="rail-left">
-          <div class="rail-nav">
-            <button class="rail-btn" type="button" data-rail-prev aria-label="Previous research project" aria-controls="researchRail"></button>
-            <button class="rail-btn" type="button" data-rail-next aria-label="Next research project" aria-controls="researchRail"></button>
-            <span class="rail-count" aria-hidden="true"><span data-rail-now>01</span> / <span data-rail-total>05</span></span>
-          </div>
-          <span class="rail-hint">SLIDE DECK</span>
-        </div>
-        <div class="rail-dots" data-rail-dots aria-label="Choose a research project"></div>
-      </div>
-
-      <div class="rail-wrap">
-        <div class="cards" id="researchRail" data-rail tabindex="0" role="group"
-             aria-roledescription="carousel" aria-label="Research and experiments deck">
-        <!-- ESP32-S3 LLM Runtime -->
-        <article class="card reveal">
-          <div class="card-media">
-            <img src="img/esp32s3-llm-runtime.webp" width="760" height="475" loading="lazy" decoding="async"
-                 alt="Pixel-art illustration of a small wheeled robot with a glowing sensor, rendered in magenta and orange on a dark grid." />
-            <figcaption>ON-DEVICE RUNTIME</figcaption>
-          </div>
-          <div class="card-body">
-            <div class="card-top">
-              <span class="card-idx">[01]</span>
-              <span class="card-badge sun">INT8 / RUNTIME</span>
-            </div>
-            <h3>ESP32-S3 LLM Runtime</h3>
-            <p>
-              A model-driven int8 transformer runtime for the ESP32-S3, packaged as an
-              Arduino library and an ESP-IDF component. It loads <strong>.m8 models and MoE
-              sidecars</strong> from SD or a flash partition and generates greedy tokens, with
-              one resident model and a single-worker serving queue for cancellation and
-              timeouts.
-            </p>
-            <ul class="card-list">
-              <li>INT8 K/V cache for head sizes 8, 16 and 32</li>
-              <li>178 tok/s sustained decode, 227 on native ESP-IDF</li>
-              <li>MoE sidecar with per-layer routing and an expert cache</li>
-              <li>Reproducible releases on Arduino and ESP Component registries</li>
-            </ul>
-            <ul class="tags">
-              <li>ESP32-S3</li><li>int8</li><li>ESP-IDF</li><li>MoE</li><li>Serving</li>
-            </ul>
-            <div class="card-links">
-              <a href="esp32s3-llm-runtime.html">Project page</a>
-              <a href="https://github.com/dhruvkotian/esp32s3-llm-runtime" target="_blank" rel="noopener">Repository</a>
-              <a href="https://github.com/dhruvkotian/esp32s3-llm-runtime/releases/tag/v0.6.3" target="_blank" rel="noopener">Release v0.6.3</a>
-            </div>
-          </div>
-        </article>
-        <!-- ESP32-S3 INT8 Transformer -->
-        <article class="card reveal">
-          <div class="card-media">
-            <img src="img/esp32s3-kv.svg" width="760" height="475" loading="lazy" decoding="async"
-                 alt="Schematic of the ESP32-S3 memory hierarchy: 512 KB SRAM holding int8 weights and a 16-position fp32 hot window, and 8 MB PSRAM holding a 245,760-byte int8 KV cache." />
-            <figcaption>INT8 KV, 512 CTX</figcaption>
-          </div>
-          <div class="card-body">
-            <div class="card-top">
-              <span class="card-idx">[02]</span>
-              <span class="card-badge sun">INT8 / SIMD</span>
-            </div>
-            <h3>ESP32-S3 INT8 Transformer</h3>
-            <p>
-              A 260K-parameter decoder running entirely on an ESP32-S3, with the
-              <strong>KV cache stored as int8 in PSRAM</strong> and attention mapped onto the
-              128-bit PIE integer SIMD unit. At 512 context it reaches
-              <strong>166.6 decode forwards/s</strong> (168.25 sampled tokens/s), 2.898&times; the sampled-rate fp32 baseline.
-            </p>
-            <ul class="card-list">
-              <li>int8 KV cache with an fp32 SRAM hot window</li>
-              <li>128-bit PIE attention kernels and dual-core head split</li>
-              <li>512-token context, batch size one, fully offline</li>
-              <li>Raw logs, negative results and the exact build config</li>
-            </ul>
-            <ul class="tags">
-              <li>ESP32-S3</li><li>int8</li><li>KV cache</li><li>SIMD</li><li>PSRAM</li>
-            </ul>
-            <div class="card-links">
-              <a href="esp32s3.html">Project page</a>
-              <a href="https://github.com/dhruvkotian/esp32s3-inference" target="_blank" rel="noopener">Repository</a>
-              <a href="https://github.com/dhruvkotian/esp32s3-inference/releases/tag/v1.2.0" target="_blank" rel="noopener">Release v1.2.0</a>
-              <a href="https://doi.org/10.5281/zenodo.24555021" target="_blank" rel="noopener">DOI</a>
-            </div>
-          </div>
-        </article>
-        <!-- Vacuum Plasma Chamber -->
-        <article class="card reveal">
-          <div class="card-media">
-            <img src="img/vacuum-plasma.webp" width="760" height="475" loading="lazy" decoding="async"
-                 alt="Glowing purple plasma discharge inside the hand-built low-pressure vacuum chamber." />
-            <figcaption>DISCHARGE, LOW PRESSURE</figcaption>
-          </div>
-          <div class="card-body">
-            <div class="card-top">
-              <span class="card-idx">[03]</span>
-              <span class="card-badge coral">HV / VACUUM</span>
-            </div>
-            <h3>Vacuum Plasma Chamber</h3>
-            <p>
-              A low-pressure plasma chamber built from scratch to study <strong>vacuum systems,
-              high-voltage electronics and plasma formation</strong>. Designed and assembled the
-              chamber, tested fittings and seals, built custom feedthroughs, and integrated a
-              pump and gauge before experimenting with discharge in air and under vacuum.
-            </p>
-            <ul class="card-list">
-              <li>How plasma behaves under reduced pressure</li>
-              <li>How electrode geometry affects discharge</li>
-              <li>Vacuum sealing and leak testing</li>
-              <li>Practical limits of HV systems and custom hardware</li>
-            </ul>
-            <ul class="tags">
-              <li>Vacuum</li><li>HV</li><li>Plasma</li><li>Feedthroughs</li>
-            </ul>
-            <div class="card-links">
-              <a href="https://lnkd.in/p/d5eVijbx" target="_blank" rel="noopener">Project write-up</a>
-            </div>
-          </div>
-        </article>
-        <!-- ESP32-S3 native Linux SDMMC -->
-        <article class="card reveal">
-          <div class="card-media">
-            <img src="img/esp32s3-linux.webp" width="760" height="475" loading="lazy" decoding="async"
-                 alt="ESP32-S3 board running Linux with a small TFT console showing a kernel message, lit by blue LEDs." />
-            <figcaption>S3 RUNNING LINUX</figcaption>
-          </div>
-          <div class="card-body">
-            <div class="card-top">
-              <span class="card-idx">[04]</span>
-              <span class="card-badge sun">KERNEL</span>
-            </div>
-            <h3>ESP32-S3 Native Linux SDMMC</h3>
-            <p>
-              Native SDMMC storage on the ESP32-S3 under Linux, replacing a bit-banged
-              SPI path. Fixed six controller and block-layer defects, then validated a
-              <strong>32 GB SDHC card on Linux 7.2.4</strong>: enumeration, FAT32
-              read/write, and a write/read-back checksum test on hardware.
-            </p>
-            <ul class="card-list">
-              <li>Clock, reset, OCR and 64-bit division fixes</li>
-              <li>MMC block limits and a 512-byte PIO data path</li>
-              <li>32 GB card as /dev/mmcblk0p1, FAT32 read/write</li>
-              <li>16-block write, sync and MD5 readback on hardware</li>
-            </ul>
-            <ul class="tags">
-              <li>Linux 7.2.4</li><li>SDMMC</li><li>Device Tree</li><li>Buildroot</li><li>Upstream</li>
-            </ul>
-            <div class="card-links">
-              <a href="https://github.com/dhruvkotian/esp32s3-linux-sdmmc" target="_blank" rel="noopener">Repository</a>
-              <a href="https://github.com/paulneja/linux-esp32s3/pull/1" target="_blank" rel="noopener">Kernel PR</a>
-              <a href="https://github.com/paulneja/Linux-on-ESP32-S3/pull/33" target="_blank" rel="noopener">Distro PR</a>
-            </div>
-          </div>
-        </article>
-        <!-- DC Fan Vibration Monitor -->
-        <article class="card reveal">
-          <div class="card-media">
-            <img src="img/dc-fan.webp" width="760" height="475" loading="lazy" decoding="async"
-                 alt="Local dashboard across three screens: abnormal status with RMS metrics, time-domain and FFT charts, and an RMS trend against baseline limits." />
-            <figcaption>LOCAL DASHBOARD</figcaption>
-          </div>
-          <div class="card-body">
-            <div class="card-top">
-              <span class="card-idx">[05]</span>
-              <span class="card-badge coral">MONITORING</span>
-            </div>
-            <h3>DC Fan Vibration Monitor</h3>
-            <p>
-              An ESP32-S3 and MPU6050 rig that samples a cooling fan at up to <strong>1 kHz</strong>,
-              computes per-axis RMS and an FFT on the board, and serves a local dashboard with
-              the waveform, spectrum and a baseline anomaly check. The healthy reference is
-              captured at boot and kept in RAM.
-            </p>
-            <ul class="card-list">
-              <li>Up to 1 kHz MPU6050 capture over I2C</li>
-              <li>Per-axis RMS and total vector RMS</li>
-              <li>Hann-windowed FFT and dominant peak on-device</li>
-              <li>Boot baseline, local dashboard and JSON API</li>
-            </ul>
-            <ul class="tags">
-              <li>ESP32-S3</li><li>MPU6050</li><li>FFT</li><li>Baseline</li><li>Web dashboard</li>
-            </ul>
-            <div class="card-links">
-              <a href="https://github.com/dhruvkotian/dc-fan-vibration-monitor" target="_blank" rel="noopener">Repository</a>
-            </div>
-          </div>
-        </article>
-        <!-- ESP32-S3 Security -->
-        <article class="card reveal">
-          <div class="card-media">
-            <img src="img/esp32s3-security-card.webp" width="1200" height="750" loading="lazy" decoding="async"
-                 alt="Two ESP32-S3 development boards powered on a blue work mat, one mounted on a breadboard." />
-            <figcaption>DEVICE SECURITY</figcaption>
-          </div>
-          <div class="card-body">
-            <div class="card-top">
-              <span class="card-idx">[06]</span>
-              <span class="card-badge jelly">M4 / SECURITY</span>
-            </div>
-            <h3>ESP32-S3 Security</h3>
-            <p>
-              An ESP32-S3 security framework for cryptographic identity, provisioning,
-              hardware-backed trust and protected model access. <strong>M4 keeps the key
-              hierarchy, gates and evidence levels separate</strong> and states what each
-              result does and does not prove.
-            </p>
-            <ul class="card-list">
-              <li>Key hierarchy rooted in eFuse and the DS peripheral</li>
-              <li>Provider ABI with a one-tile model-key lifetime</li>
-              <li>Host, build, board and qualification levels kept apart</li>
-              <li>v0.1.0 initial public release under GPL-3.0-only</li>
-            </ul>
-            <ul class="tags">
-              <li>ESP32-S3</li><li>M4</li><li>eFuse</li><li>Provider ABI</li><li>Security</li>
-            </ul>
-            <div class="card-links">
-              <a href="esp32s3-security.html">Project page</a>
-              <a href="https://github.com/dhruvkotian/esp32s3-security" target="_blank" rel="noopener">Repository</a>
-              <a href="https://github.com/dhruvkotian/esp32s3-security/releases/tag/v0.1.0" target="_blank" rel="noopener">Release v0.1.0</a>
-            </div>
-          </div>
-        </article>
         </div>
       </div>
     </div>
